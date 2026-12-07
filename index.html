@@ -294,21 +294,13 @@
   .app-focus .sec-head{max-width:600px;margin:0 auto 48px;text-align:center}
   .app-stage{position:relative;display:flex;justify-content:center;padding:16px 0}
   #app{overflow-x:clip} /* el brazo de la foto puede salirse en celular: se corta en el borde de la pantalla, sin scroll lateral */
-  .app-focus .phone{
-    position:relative;z-index:1;margin:0;
-    width:min(360px,86%);
-    box-shadow:0 34px 80px -34px rgba(74,34,8,.5);
-  }
-  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-  .app-focus .phone.playing{animation:floatY 5.5s ease-in-out infinite}
   /* Foto de mano (Codex) con la pantalla en verde ya recortada: la pantalla viva va DETRÁS y se asoma por el hueco.
      Medidas sacadas del hueco en mano-telefono.webp (922×1252): x 164–556, y 91–935. La pantalla se diseña a 332 px y se escala. */
   .app-focus .phone--foto{
     --s:.7354;                         /* 0.436 × 560 / 332 */
-    flex:none;width:560px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+    position:relative;flex:none;width:560px;margin:0;
     transform:translateX(10.8%);       /* centra el teléfono, no la foto (el brazo sale a la derecha) */
   }
-  .app-focus .phone--foto.playing{animation:none}
   .phone--foto .foto-mano{
     position:relative;z-index:1;display:block;width:100%;height:auto;pointer-events:none;
     -webkit-mask-image:linear-gradient(to bottom,transparent,#000 4%,#000 82%,transparent),linear-gradient(to right,transparent,#000 4%,#000 84%,transparent);
@@ -318,54 +310,16 @@
   }
   .app-focus .phone--foto .screen{
     position:absolute;z-index:0;left:17.3%;top:6.95%;
-    width:332px;height:705px;padding:50px 24px 0;border-radius:41px;overflow:hidden;
+    width:332px;height:705px;padding:50px 0 0;border-radius:41px;overflow:hidden;
     transform:scale(var(--s));transform-origin:0 0;
+    background:#FCFAF5;              /* franja de la barra de estado, arriba del video */
   }
-  @media (max-width:600px){.app-focus .phone--foto{--s:.6041;width:460px}} /* 0.436 × 460 / 332 */
-  .macro-rows{display:flex;flex-direction:column;gap:20px;margin:32px 0 36px}
-  .macro-label{
-    display:flex;justify-content:space-between;margin-bottom:8px;
-    font-size:14px;font-weight:500;letter-spacing:0;
+  @media (max-width:600px){
+    .app-focus .phone--foto{--s:.6041;width:460px;margin-top:-14px} /* 0.436 × 460 / 332; el margen se come el aire de arriba de la foto */
+    .app-focus .sec-head{margin-bottom:16px}
+    .app-focus .app-stage{padding:0}
   }
-  .macro-label span:last-child{
-    font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.015em;
-    font-variant-numeric:tabular-nums;opacity:.7;
-  }
-  /* firma COSECHA dentro de la disciplina Seed: la barra-azulejo, suavizada */
-  .tile-bar{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
-  .tile-bar i{
-    aspect-ratio:1;border-radius:3px;
-    background:var(--stone);
-    transition:background .25s ease;
-  }
-  .tile-bar i.fill{background:var(--clay)}
-  .tile-bar[data-tone="ember"] i.fill{background:var(--ember-dot)}
-
-  .phone{
-    justify-self:center;
-    width:min(330px,86%);
-    border:1px solid var(--clay);
-    border-radius:40px;
-    padding:14px;
-    background:var(--parchment);
-  }
-  .phone .screen{
-    background:var(--stone);
-    border-radius:28px;
-    padding:26px 22px;
-  }
-  .phone .ph-brand{display:flex;align-items:center;gap:4px;font-weight:500;font-size:15px}
-  .phone .ph-brand i{width:6px;height:6px;border-radius:50%;background:var(--ember-dot)}
-  .phone .ph-goal{
-    font-family:var(--mono);font-size:10px;letter-spacing:.03em;
-    margin:4px 0 22px;opacity:.65;
-  }
-  .phone .ph-kcal{font-size:36px;font-weight:300;letter-spacing:0;line-height:1}
-  .phone .ph-kcal-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.04em;opacity:.6;margin:6px 0 24px}
-  .phone .macro-rows{gap:14px;margin:0 0 24px}
-  .phone .macro-label{font-size:12px}
-  .phone .tile-bar i{background:var(--parchment)}
-  .phone .tile-bar i.fill{background:var(--clay)}
+  .phone--foto .demo-app{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 
   /* ---------- invitacion a la calculadora ---------- */
   .app-invite{text-align:center;margin-top:56px}
@@ -415,27 +369,6 @@
     margin-top:14px;font-family:var(--mono);
     font-size:11px;letter-spacing:.04em;opacity:.78;
   }
-
-  /* ---------- movimiento en vivo: barras y demo del teléfono ---------- */
-  @keyframes tilePop{0%{transform:scale(.35);opacity:.35}60%{transform:scale(1.14)}100%{transform:scale(1);opacity:1}}
-  .tile-bar i.pop{animation:tilePop .34s cubic-bezier(.4,1.5,.5,1)}
-  /* ola de brillo perpetua sobre las barras de ejemplo (izquierda) */
-  @keyframes tileWave{0%,100%{filter:brightness(1)}45%{filter:brightness(1.6)}}
-  .tile-bar.live i.fill{animation:tileWave 2.4s ease-in-out infinite;animation-delay:calc(var(--i) * 90ms)}
-  /* punto de marca "en vivo" latiendo en el teléfono */
-  @keyframes livePulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.45)}}
-  .phone.playing .ph-brand i{animation:livePulse 1.6s ease-in-out infinite}
-  /* chip de acción que anuncia cada movimiento */
-  .ph-action{
-    display:inline-flex;align-items:center;
-    font-family:var(--mono);font-size:10px;letter-spacing:.03em;
-    background:var(--ember);color:var(--clay);
-    border-radius:9999px;padding:5px 11px;margin:0 0 18px;
-    opacity:0;transform:translateY(-5px);
-    transition:opacity .35s ease,transform .35s ease;
-  }
-  .ph-action.show{opacity:1;transform:none}
-  .ph-kcal .now{font-variant-numeric:tabular-nums}
 
   /* ---------- CTA final / formulario ---------- */
   .final{text-align:center;padding:112px 24px}
@@ -502,28 +435,42 @@
     .form-grid{grid-template-columns:1fr}
   }
 
-  /* ---------- la app completa: tres capturas reales ---------- */
+  /* ---------- la app paso a paso: bloques a la izquierda, teléfono fijo a la derecha ----------
+     Capturas reales de cosecha-app-v4 (perfil y plato ficticios; precios ocultos para no anclar la pregunta de precio).
+     Escritorio: el bloque que cruza la franja central (45 %–55 % del alto) enciende su pantalla. Celular: cada bloque trae la suya. */
   .app-completa{margin-top:96px}
   .app-completa .sec-head{margin:0 auto 48px;text-align:center}
-  .app-tres{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
-  .app-tres figure{margin:0;container-type:inline-size}
-  /* Marco de iPhone en CSS: todo en cqw (% del ancho del teléfono) para que escale igual en escritorio y carrusel */
-  .iphone{position:relative;padding:3.2cqw;border-radius:15cqw;background:#1c1b1d;box-shadow:inset 0 0 0 .6cqw #4a4a4c,0 24px 60px -30px rgba(74,34,8,.45)}
-  .iphone::before{content:"";position:absolute;z-index:2;top:5.8cqw;left:50%;width:30cqw;height:8.8cqw;margin-left:-15cqw;border-radius:99px;background:#000}
-  .iphone::after{content:"";position:absolute;left:-.7cqw;top:24cqw;width:.7cqw;height:8cqw;border-radius:.4cqw;background:#3a3a3c;box-shadow:0 11cqw 0 #3a3a3c,100.7cqw 5cqw 0 #3a3a3c}
-  .iphone-pantalla{position:relative;overflow:hidden;border-radius:11.8cqw;background:#fff;padding-top:12.8cqw}
-  .iphone-pantalla::before,.iphone-pantalla::after{position:absolute;top:0;width:31.8cqw;height:12.8cqw;pointer-events:none}
-  .iphone-pantalla::before{content:"9:41";left:0;text-align:center;line-height:12.8cqw;font:600 4.3cqw/12.8cqw -apple-system,BlinkMacSystemFont,var(--sans);color:#111}
-  .iphone-pantalla::after{content:"";right:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 75 13' fill='%23111'%3E%3Crect x='0' y='8' width='3' height='4' rx='1'/%3E%3Crect x='5' y='6' width='3' height='6' rx='1'/%3E%3Crect x='10' y='3' width='3' height='9' rx='1'/%3E%3Crect x='15' y='0' width='3' height='12' rx='1'/%3E%3Cg fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M26.6 5.1a9 9 0 0 1 12.8 0M28.8 7.3a6 6 0 0 1 8.4 0'/%3E%3C/g%3E%3Cpath d='M33 11.5 30.9 9.4a3 3 0 0 1 4.2 0z'/%3E%3Crect x='47.5' y='1' width='23' height='11' rx='3.5' fill='none' stroke='%23111' stroke-opacity='.4'/%3E%3Crect x='49.5' y='3' width='19' height='7' rx='2'/%3E%3Crect x='72' y='4.5' width='1.6' height='4' rx='.8' fill-opacity='.4'/%3E%3C/svg%3E") center/auto 3.2cqw no-repeat}
-  .app-tres img{display:block;width:100%;height:auto;aspect-ratio:750/1400;object-fit:cover;object-position:top}
-  .app-tres figcaption{margin-top:18px;font-size:15px;line-height:1.5}
-  .app-tres figcaption .kicker{display:inline-block;margin-bottom:10px}
-  .app-tres figcaption strong{display:block;font-family:var(--titulo);font-weight:700;font-size:19px;margin-bottom:4px}
+  .flujo{display:grid;grid-template-columns:55fr 45fr;gap:32px;max-width:1200px;margin:0 auto}
+  .flujo-pasos{padding:22vh 0 18vh}
+  .flujo-paso{display:flex;gap:18px;align-items:flex-start;padding-bottom:40vh;opacity:.35;transition:opacity .3s ease}
+  .flujo-paso:last-child{padding-bottom:0}
+  .flujo-paso.on{opacity:1}
+  .flujo-ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(95,45,14,.2);color:var(--clay)}
+  .flujo-paso h3{margin:4px 0 10px;font-size:32px;line-height:1.15;max-width:15ch}
+  .flujo-paso p{margin:0;font-size:16px;line-height:1.5;max-width:34ch;opacity:.85}
+  .flujo-der{position:relative}
+  /* teléfono: foto del 17 Pro naranja hecha con Codex (pantalla recortada en verde) ENCIMA; la pantalla de la app va DETRÁS.
+     Hueco medido en telefono-17pro.webp (730×1424): x 33–697, y 28–1396; aquí con 0.3 % de sobra para que el bisel tape la orilla. */
+  .tel{position:relative;aspect-ratio:730/1424;filter:drop-shadow(0 28px 36px rgba(74,34,8,.25))}
+  .tel::after{content:"";position:absolute;inset:0;z-index:2;background:url(assets/app/telefono-17pro.webp) center/100% 100% no-repeat;pointer-events:none}
+  .flujo-der .tel{position:sticky;top:80px;width:min(100%,calc(78vh * 730 / 1424));margin:0 auto}   /* 78vh de alto, sin salirse de su columna */
+  .tel-pantalla{position:absolute;z-index:1;left:4.2%;top:1.75%;width:91.6%;height:96.5%;border-radius:11% / 5.6%;overflow:hidden;background:#FCFAF5}
+  .tel-pantalla::after{content:"9:41";position:absolute;z-index:2;top:0;left:0;right:0;height:5.9%;padding:0 11% 0 13%;display:flex;align-items:center;font:600 13px/1 -apple-system,BlinkMacSystemFont,var(--sans);color:#111;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 75 13' fill='%23111'%3E%3Crect x='0' y='8' width='3' height='4' rx='1'/%3E%3Crect x='5' y='6' width='3' height='6' rx='1'/%3E%3Crect x='10' y='3' width='3' height='9' rx='1'/%3E%3Crect x='15' y='0' width='3' height='12' rx='1'/%3E%3Cg fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M26.6 5.1a9 9 0 0 1 12.8 0M28.8 7.3a6 6 0 0 1 8.4 0'/%3E%3C/g%3E%3Cpath d='M33 11.5 30.9 9.4a3 3 0 0 1 4.2 0z'/%3E%3Crect x='47.5' y='1' width='23' height='11' rx='3.5' fill='none' stroke='%23111' stroke-opacity='.4'/%3E%3Crect x='49.5' y='3' width='19' height='7' rx='2'/%3E%3Crect x='72' y='4.5' width='1.6' height='4' rx='.8' fill-opacity='.4'/%3E%3C/svg%3E") right 9% center/auto 11px no-repeat}
+  .tel-pantalla img{position:absolute;left:0;bottom:0;width:100%;height:auto;opacity:0;transition:opacity .15s ease}   /* captura completa, sin recorte: arriba queda la franja de la barra de estado */
+  .tel-pantalla img.on{opacity:1}
+  .flujo-paso .tel{display:none}
   .app-completa-cta{text-align:center;margin-top:48px}
-  @media(max-width:640px){
+  @media(max-width:767px){
     .app-completa{margin-top:72px}
-    .app-tres{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 12px;margin:0 -24px;gap:16px;-webkit-overflow-scrolling:touch}
-    .app-tres figure{scroll-snap-align:center}
+    .flujo{display:block}
+    .flujo-der{display:none}
+    .flujo-pasos{padding:0}
+    .flujo-paso{flex-wrap:wrap;padding-bottom:56px;opacity:1}
+    .flujo-paso > div:not(.tel){flex:1;min-width:0}
+    .flujo-paso h3{font-size:24px;margin-top:6px}
+    .flujo-paso .tel{display:block;width:min(74vw,290px);margin:24px auto 0;flex-basis:auto}
+    .flujo-paso .tel img{opacity:1}
   }
   /* opciones de un toque (radios con forma de botón) */
   .chips{border:0;padding:0;margin:0;min-width:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -593,7 +540,6 @@
     .steps{grid-template-columns:1fr;border-top:none}
     .step{border-right:none;border-top:1px solid var(--clay);padding:28px 0 28px}
     .step + .step{padding-left:0}
-    .phone{margin-top:8px}
     section{padding:72px 0}
     .hero{padding:20px 0 40px}
   }
@@ -707,59 +653,62 @@
     <div class="wrap app-focus">
       <div class="sec-head reveal">
         <span class="kicker">LA APP</span>
-        <h2>Tus macros, en vivo y al gramo</h2>
-        <p>Mientras armas tu plato, la app muestra cómo cada módulo mueve tus números. Agrega guacamole y ve subir las grasas. Cambia tortilla por arroz y mira el ajuste al instante. Coaching nutricional pasivo: sin esfuerzo, sin culpa, sin hojas de cálculo.</p>
+        <h2>Tus macros, en vivo <span style="white-space:nowrap">y al gramo</span></h2>
+        <p>Agrega guacamole y mira subir tus grasas al instante. Sin hojas de cálculo.</p>
       </div>
       <div class="app-stage reveal">
-        <div class="phone phone--foto" role="img" aria-label="Una mano sostiene un teléfono con la app COSECHA mostrando el progreso de macros">
+        <div class="phone phone--foto" role="img" aria-label="Una mano sostiene un teléfono con la app COSECHA: se crea el perfil, se arma el plato y los macros cambian hasta llegar al diario">
         <div class="screen">
-          <div class="ph-brand">COSECHA<i></i></div>
-          <div class="ph-goal">OBJETIVO · GANAR MÚSCULO</div>
-          <div class="ph-kcal"><span class="now">1,840</span> / 2,400</div>
-          <div class="ph-kcal-lbl">KCAL DE HOY</div>
-          <div class="ph-action mono" id="ph-action" aria-hidden="true">+ Pollo al cilantro</div>
-          <div class="macro-rows">
-            <div>
-              <div class="macro-label"><span>Proteína</span><span>132 G</span></div>
-              <div class="tile-bar" data-fill="15"></div>
-            </div>
-            <div>
-              <div class="macro-label"><span>Carbos</span><span>198 G</span></div>
-              <div class="tile-bar" data-fill="13"></div>
-            </div>
-            <div>
-              <div class="macro-label"><span>Grasas</span><span>61 G</span></div>
-              <div class="tile-bar" data-fill="14"></div>
-            </div>
-          </div>
+          <video class="demo-app" src="assets/app/demo-app.mp4" poster="assets/app/demo-app-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
         </div>
         <img class="foto-mano" src="assets/app/mano-telefono.webp" width="922" height="1252" alt="" decoding="async" loading="lazy">
       </div>
       </div>
     </div>
-    <!-- LA APP COMPLETA: capturas reales de cosecha-app-v4 (perfil y plato ficticios; precios ocultos para no anclar la pregunta de precio) -->
+    <!-- LA APP PASO A PASO: capturas reales de cosecha-app-v4 (guion: marca/fotos-landing/capturar-pantallas-app.cjs) -->
     <div class="wrap app-completa">
       <div class="sec-head reveal">
         <span class="kicker">UNA APP PARA TODO TU DÍA</span>
-        <h2>Lo que pides cae solo en tu diario</h2>
-        <p>Gratis y funciona aunque ese día no vengas: tu comida y tu entrenamiento en un solo lugar.</p>
+        <h2>También lo que comes en casa y tu entreno</h2>
+        <p>Gratis y funciona aunque ese día no vengas.</p>
       </div>
-      <div class="app-tres">
-        <figure class="reveal">
-          <div class="iphone"><div class="iphone-pantalla"><img src="assets/app/app-pedir.jpg" width="750" height="1350" loading="lazy" decoding="async"
-               alt="App Cosecha, pantalla Pedir: progreso de proteína, carbohidratos y grasas mientras eliges guacamole para tu plato"></div></div>
-          <figcaption><span class="kicker">PEDIR</span><strong>Tu plato, a tus macros.</strong> Eliges qué se te antoja y la app calcula los gramos para tu objetivo.</figcaption>
-        </figure>
-        <figure class="reveal">
-          <div class="iphone"><div class="iphone-pantalla"><img src="assets/app/app-diario.jpg" width="750" height="1500" loading="lazy" decoding="async"
-               alt="App Cosecha, pantalla Diario: el plato Cosecha de pollo, arroz, brócoli y guacamole registrado en la cena con sus macros"></div></div>
-          <figcaption><span class="kicker">DIARIO</span><strong>Con un toque, a tu diario.</strong> Y lo que comes en casa lo registras ahí mismo, también con el código de barras.</figcaption>
-        </figure>
-        <figure class="reveal">
-          <div class="iphone"><div class="iphone-pantalla"><img src="assets/app/app-entrenar.jpg" width="750" height="1400" loading="lazy" decoding="async"
-               alt="App Cosecha, pantalla Entrenar: rutinas Cosecha por nivel principiante, intermedio y avanzado"></div></div>
-          <figcaption><span class="kicker">ENTRENAR</span><strong>Tu entrenamiento, en el mismo lugar.</strong> Rutinas por nivel y un descanso que corre solo entre series.</figcaption>
-        </figure>
+      <div class="flujo">
+        <div class="flujo-pasos">
+          <article class="flujo-paso on">
+            <span class="flujo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></svg></span>
+            <div><h3>Escanea lo que comes fuera de Cosecha</h3><p>Apunta al código de barras y se anota con sus macros.</p></div>
+            <div class="tel"><div class="tel-pantalla"><img src="assets/app/pantalla-1-escaner.webp" width="750" height="1450" class="on" loading="lazy" decoding="async" alt="App Cosecha, escáner: la cámara apunta al código de barras de una barra de proteína dentro del marco naranja"></div></div>
+          </article>
+          <article class="flujo-paso">
+            <span class="flujo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h10.5A2.5 2.5 0 0 1 19 6.5V20H8.5A2.5 2.5 0 0 1 6 17.5z"/><path d="M6 17.5A2.5 2.5 0 0 1 8.5 15H19"/></svg></span>
+            <div><h3>Tu día completo, en un solo lugar</h3><p>Tu plato Cosecha y lo de casa se suman en tus macros.</p></div>
+            <div class="tel"><div class="tel-pantalla"><img src="assets/app/pantalla-2-dia.webp" width="750" height="1450" class="on" loading="lazy" decoding="async" alt="App Cosecha, Diario: huevo revuelto en el desayuno y el plato Cosecha en la comida; 980 de 2925 kcal en el día"></div></div>
+          </article>
+          <article class="flujo-paso">
+            <span class="flujo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></span>
+            <div><h3>Rutinas listas para tu nivel</h3><p>Principiante, intermedio o avanzado: eliges y empiezas.</p></div>
+            <div class="tel"><div class="tel-pantalla"><img src="assets/app/pantalla-3-rutinas.webp" width="750" height="1450" class="on" loading="lazy" decoding="async" alt="App Cosecha, Entrenar: rutinas Cosecha por nivel principiante, intermedio y avanzado"></div></div>
+          </article>
+          <article class="flujo-paso">
+            <span class="flujo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M9.5 3h5"/></svg></span>
+            <div><h3>El descanso corre solo</h3><p>Palomeas la serie y el cronómetro arranca; te avisa al terminar.</p></div>
+            <div class="tel"><div class="tel-pantalla"><img src="assets/app/pantalla-4-descanso.webp" width="750" height="1450" class="on" loading="lazy" decoding="async" alt="App Cosecha, sesión en vivo: descanso de 2:26 corriendo y la siguiente serie de sentadilla con barra"></div></div>
+          </article>
+          <article class="flujo-paso">
+            <span class="flujo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M6.5 16v-3M11 16V9M15.5 16V6"/><path d="M5 9.5 10 6l3.5 2L19 4"/></svg></span>
+            <div><h3>Ve cómo vas subiendo</h3><p>Tu historial y tus pesos, semana a semana.</p></div>
+            <div class="tel"><div class="tel-pantalla"><img src="assets/app/pantalla-5-progreso.webp" width="750" height="1450" class="on" loading="lazy" decoding="async" alt="App Cosecha, Progreso: volumen por sesión que sube de 960 a 1,200 kg en tres semanas"></div></div>
+          </article>
+        </div>
+        <div class="flujo-der">
+          <div class="tel"><div class="tel-pantalla">
+            <img src="assets/app/pantalla-1-escaner.webp" width="750" height="1450" class="on" decoding="async" alt="App Cosecha, escáner: la cámara apunta al código de barras de una barra de proteína dentro del marco naranja">
+            <img src="assets/app/pantalla-2-dia.webp" width="750" height="1450" loading="lazy" decoding="async" alt="App Cosecha, Diario: huevo revuelto en el desayuno y el plato Cosecha en la comida; 980 de 2925 kcal en el día">
+            <img src="assets/app/pantalla-3-rutinas.webp" width="750" height="1450" loading="lazy" decoding="async" alt="App Cosecha, Entrenar: rutinas Cosecha por nivel principiante, intermedio y avanzado">
+            <img src="assets/app/pantalla-4-descanso.webp" width="750" height="1450" loading="lazy" decoding="async" alt="App Cosecha, sesión en vivo: descanso de 2:26 corriendo y la siguiente serie de sentadilla con barra">
+            <img src="assets/app/pantalla-5-progreso.webp" width="750" height="1450" loading="lazy" decoding="async" alt="App Cosecha, Progreso: volumen por sesión que sube de 960 a 1,200 kg en tres semanas">
+          </div></div>
+        </div>
       </div>
       <p class="app-completa-cta reveal">
         <a class="invite-cta" href="#registro"><span>Quiero probar la app</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
@@ -970,121 +919,22 @@
     document.querySelectorAll('.invite-cta').forEach(el=>iio.observe(el));
   }
 
-  // ---------- barras tipo azulejo: construcción + control de llenado ----------
-  document.querySelectorAll('.tile-bar').forEach(bar=>{
-    bar.innerHTML='';
-    for(let i=0;i<20;i++){
-      const t=document.createElement('i');
-      t.style.setProperty('--i', i);
-      bar.appendChild(t);
-    }
-    bar._fill=0;
-  });
-
-  // anima el nivel de una barra hasta n azulejos, con ola escalonada
-  function setFill(bar, n, {animate=true, stagger=32, pop=true}={}){
-    const tiles=bar.children, cur=bar._fill||0;
-    n=Math.max(0,Math.min(20,Math.round(n)));
-    if(!animate || reduce){
-      for(let i=0;i<20;i++) tiles[i].classList.toggle('fill', i<n);
-      bar._fill=n; return;
-    }
-    if(n>cur){                          // sube: se encienden de izq. a der.
-      for(let i=cur;i<n;i++){
-        const t=tiles[i], d=(i-cur)*stagger;
-        setTimeout(()=>{ t.classList.add('fill'); if(pop){ t.classList.add('pop'); setTimeout(()=>t.classList.remove('pop'),340);} }, d);
-      }
-    }else if(n<cur){                     // baja: se apagan de der. a izq.
-      for(let i=cur-1;i>=n;i--){
-        const t=tiles[i], d=(cur-1-i)*stagger;
-        setTimeout(()=>t.classList.remove('fill'), d);
-      }
-    }
-    bar._fill=n;
+  // ---------- la app paso a paso: el bloque que cruza el centro elige la pantalla del teléfono fijo ----------
+  const pasos=[...document.querySelectorAll('.flujo-paso')];
+  const pantallas=[...document.querySelectorAll('.flujo-der .tel-pantalla img')];
+  if(pasos.length && pantallas.length){
+    const activa=i=>{ pasos.forEach((p,j)=>p.classList.toggle('on',j===i)); pantallas.forEach((s,j)=>s.classList.toggle('on',j===i)); };
+    const franja=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) activa(pasos.indexOf(e.target)); }),{rootMargin:'-45% 0px -45% 0px'});
+    pasos.forEach(p=>franja.observe(p));
   }
 
-  // ---------- contador numérico suave ----------
-  const int = v => Math.round(v).toLocaleString('es-MX');
-  function tween(el, to, dur, fmt){
-    const from = (el._val==null)? to : el._val;
-    el._val = to;
-    if(reduce || !dur){ el.textContent=fmt(to); return; }
-    const start=performance.now();
-    (function frame(now){
-      const p=Math.min(1,(now-start)/dur), e=1-Math.pow(1-p,3);
-      el.textContent=fmt(from+(to-from)*e);
-      if(p<1) requestAnimationFrame(frame);
-      else el.textContent=fmt(to);
-    })(performance.now());
-  }
-
-  // ---------- barras de ejemplo (columna izquierda): brillo perpetuo ----------
-  const leftBars=[...document.querySelectorAll('#app .macro-rows .tile-bar')].filter(b=>!b.closest('.phone'));
-  let leftDone=false;
-  function fillLeft(){
-    if(leftDone) return; leftDone=true;
-    leftBars.forEach(bar=>{
-      setFill(bar, parseInt(bar.dataset.fill,10)||0, {animate:!reduce, stagger:46, pop:false});
-      if(!reduce) bar.classList.add('live');
-    });
-  }
-
-  // ---------- demo en vivo del teléfono: arma el día en bucle ----------
-  const phone=document.querySelector('.phone');
-  const kcalNow=phone.querySelector('.ph-kcal .now');
-  const actionEl=document.getElementById('ph-action');
-  const phoneRows=[...phone.querySelectorAll('.macro-rows > div')].map(row=>({
-    val:row.querySelector('.macro-label span:last-child'),
-    bar:row.querySelector('.tile-bar')
-  }));
-
-  const STATES=[
-    {chip:'Nuevo día · desayuno', kcal:660,  m:[[48,6],[72,6],[20,5]]},
-    {chip:'+ Salmón al pastor',   kcal:1182, m:[[92,12],[118,10],[38,10]]},
-    {chip:'+ Guacamole',          kcal:1390, m:[[94,12],[122,10],[58,15]]},   // grasas suben
-    {chip:'Tortilla → Arroz',     kcal:1484, m:[[96,12],[158,13],[52,14]]},   // carbos suben
-    {chip:'+ Pollo al cilantro',  kcal:1840, m:[[132,17],[198,17],[61,16]]}
-  ];
-
-  let si=0;
-  function applyState(s, animate){
-    if(actionEl){
-      actionEl.textContent=s.chip;
-      if(animate){ actionEl.classList.remove('show'); void actionEl.offsetWidth; }
-      actionEl.classList.add('show');
-    }
-    tween(kcalNow, s.kcal, animate?850:0, int);
-    phoneRows.forEach((r,idx)=>{
-      tween(r.val, s.m[idx][0], animate?850:0, v=>int(v)+' G');
-      setFill(r.bar, s.m[idx][1], {animate, stagger:34, pop:true});
-    });
-  }
-
-  let timer=null, running=false;
-  function step(){
-    si=(si+1)%STATES.length;
-    applyState(STATES[si], true);
-    timer=setTimeout(step, 2700);
-  }
-  function start(){
-    if(running||reduce) return;
-    running=true; phone.classList.add('playing');
-    fillLeft();
-    timer=setTimeout(step, 1100);      // primer movimiento pronto, para llamar la atención
-  }
-  function stop(){
-    running=false; phone.classList.remove('playing');
-    if(timer) clearTimeout(timer);
-  }
-
-  if(reduce){                          // sin animación: estado final rico y fijo
-    fillLeft();
-    applyState(STATES[STATES.length-1], false);
-  }else{
-    applyState(STATES[0], false);      // arranca en el desayuno
-    new IntersectionObserver(es=>{
-      es.forEach(e=> e.isIntersecting ? start() : stop());
-    },{threshold:.3}).observe(document.getElementById('app'));
+  // ---------- video de la app real dentro del teléfono: solo corre mientras se ve ----------
+  // Grabación de la app v4 con perfil ficticio y precios ocultos (guion: marca/fotos-landing/grabar-demo-app.cjs).
+  // Con movimiento reducido se queda el póster (el plato ya en el diario).
+  const demo=document.querySelector('.phone--foto .demo-app');
+  if(demo && !reduce){
+    new IntersectionObserver(es=>es.forEach(e=> e.isIntersecting ? demo.play().catch(()=>{}) : demo.pause()),{threshold:.3})
+      .observe(demo.closest('.phone--foto'));
   }
 
   // formulario de early access en dos pasos → Supabase.
