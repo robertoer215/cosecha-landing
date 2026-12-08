@@ -3,15 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cosecha · Restaurante fitness con platos a tus macros · México</title>
-<meta name="description" content="Cosecha es un restaurante fitness por abrir en México: tu plato se arma al gramo para tus macros, con alta cocina mexicana, y la app gratis lleva tu diario de comida y tu entrenamiento. Únete a la lista de acceso anticipado.">
+<title>Cosecha · Restaurante saludable, platos adaptados a tus necesidades</title>
+<meta name="description" content="Restaurante saludable por abrir en México: comida rica y balanceada, con las porciones que piden tus macros, y una app gratis para tu diario y tu entrenamiento.">
 <!-- Vista previa al compartir (WhatsApp, Instagram, X). A-06: con el dominio, volver absolutas og:image y og:url y agregar canonical. -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Cosecha">
-<meta property="og:title" content="Cosecha · Come bien sin pensarlo">
-<meta property="og:description" content="Cosecha es un restaurante fitness por abrir en México: tu plato se arma al gramo para tus macros, con alta cocina mexicana, y la app gratis lleva tu diario de comida y tu entrenamiento. Únete a la lista de acceso anticipado.">
-<meta property="og:image" content="assets/hero-plato-bascula-2160.jpg">
+<meta property="og:title" content="Cosecha · Sal a comer sin salirte de tu plan">
+<meta property="og:description" content="Restaurante saludable por abrir en México: comida rica y balanceada, con las porciones que piden tus macros, y una app gratis para tu diario y tu entrenamiento.">
+<meta property="og:image" content="assets/og-cosecha.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Plato Cosecha: salmón al pastor, camote tatemado y guacamole">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FCFAF5">
 <!-- Datos estructurados para Google y buscadores con IA (mismas preguntas que la sección visible) -->
@@ -22,7 +25,7 @@
     {
       "@type": "Organization",
       "name": "Cosecha",
-      "description": "Cosecha es un restaurante fitness por abrir en México: tu plato se arma al gramo para tus macros, con alta cocina mexicana, y la app gratis lleva tu diario de comida y tu entrenamiento. Únete a la lista de acceso anticipado.",
+      "description": "Restaurante saludable por abrir en México: comida rica y balanceada, con las porciones que piden tus macros, y una app gratis para tu diario y tu entrenamiento.",
       "logo": "assets/icons/icon.svg",
       "founder": {
         "@type": "Person",
@@ -43,7 +46,15 @@
           "name": "¿Qué es Cosecha?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cosecha es un restaurante fitness por abrir en México. Tu plato se arma al gramo para tus macros (proteína, carbohidratos y grasas), con alta cocina mexicana. Además tiene una app gratis con diario de comida y registro de entrenamiento."
+            "text": "Cosecha es un restaurante saludable por abrir en México. Buscamos hacer comida rica y balanceada: tu plato se arma con las porciones que piden tus macros (proteína, carbohidratos y grasas). Además tiene una app gratis con diario de comida y registro de entrenamiento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Para quién es Cosecha?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para quien quiere comer rico sin sacrificar sus objetivos. Antes que nada, Cosecha es un restaurante donde se come bien; que el plato vaya con tu plan es lo que lo hace distinto. Si vas empezando. Quieres comer mejor, pero no sabes qué ni en qué porciones. La app te sugiere tus porciones según tu objetivo y en Cosecha comes un plato rico y balanceado desde el primer día, sin tener que aprenderlo todo antes. Si ya tienes un plan. Sabes lo que necesitas, o te lo dio tu nutriólogo, y te falta un lugar que lo cumpla sin que comas aburrido. Ingresas tus macros, la cocina adapta tu plato a ellos y tú no tienes que estar detrás de nadie. Si tu agenda no te da tiempo. Entre juntas, pendientes y traslados, lo primero que sacrificas es comer bien. Pides, comes rico y sigues con tu día, sin descuidar tu alimentación ni tu salud."
           }
         },
         {
@@ -51,7 +62,7 @@
           "name": "¿Dónde y cuándo abre?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Todavía no tiene fecha. Estamos eligiendo entre Puebla y Ciudad de México según quién se une a la lista de acceso anticipado."
+            "text": "Todavía no hay fecha. Únete a la lista y te avisamos por WhatsApp antes que a nadie, junto con la ciudad donde abrimos."
           }
         },
         {
@@ -68,14 +79,6 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No. Puedes pedir un plato del menú sin usar tecnología, ajustar las porciones tú mismo o dejar que la app calcule el plato con tus macros."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cómo se calculan los macros?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Cada ingrediente se pesa y sus macros salen de una tabla de ingredientes con fuentes. Son estimaciones que te ayudan a seguir tu plan."
           }
         },
         {
@@ -208,13 +211,14 @@
   .brand{
     font-weight:500;font-size:17px;letter-spacing:0;
     text-decoration:none;display:flex;align-items:center;gap:4px;
+    padding:10px 0;margin:-10px 0;   /* área de toque de 44 px sin mover el logo */
   }
   .brand i{width:7px;height:7px;border-radius:50%;background:var(--ember-dot)}
   .nav-links{display:flex;gap:28px;align-items:center;list-style:none}
-  .nav-links a{text-decoration:none;font-size:14px;font-weight:400;letter-spacing:0;transition:opacity .2s}
+  .nav-links a{text-decoration:none;font-size:14px;font-weight:400;letter-spacing:0;transition:opacity .2s;padding:12px 0}
   .nav-links a:hover{opacity:.65}
   .nav-links .btn{padding:8px 18px;font-size:14px}
-  .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:6px;color:var(--clay)}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:11px;margin-right:-5px;color:var(--clay)}
   .menu-toggle svg{display:block}
 
   /* ---------- hero: video protagonista ---------- */
@@ -259,7 +263,7 @@
     padding:14px 0;
     overflow:hidden;white-space:nowrap;
   }
-  .codes-track{display:inline-block;animation:belt 32s linear infinite}
+  .codes-track{display:inline-block;animation:belt 38s linear infinite}
   .codes span{
     font-family:var(--mono);font-size:12px;letter-spacing:.04em;
     margin:0 32px;opacity:.8;
@@ -279,13 +283,31 @@
   .sec-head p{font-size:17px;font-weight:350;letter-spacing:0;line-height:1.5;text-wrap:pretty}
 
   /* cómo funciona: pasos con regla capilar */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--clay)}
-  .step{padding:36px 32px 0 0;border-right:1px solid var(--clay)}
-  .step:last-child{border-right:none}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .step{position:relative;padding:0 32px 0 0}
   .step + .step{padding-left:32px}
-  .step .num{font-family:var(--mono);font-size:12px;letter-spacing:.04em;opacity:.6}
-  .step h3{font-size:22px;font-weight:700;letter-spacing:0;margin:16px 0 10px}
-  .step p{font-size:15px;font-weight:350;letter-spacing:0;line-height:1.5;opacity:.85}
+  .step .num{
+    position:relative;z-index:1;display:grid;place-items:center;
+    width:48px;height:48px;border-radius:50%;
+    border:1.5px solid var(--clay);background:var(--parchment);
+    font-family:var(--titulo);font-size:19px;font-weight:700;
+    transition:background .5s ease var(--d,0s),border-color .5s ease var(--d,0s),color .5s ease var(--d,0s);
+  }
+  .step h3{font-size:22px;font-weight:700;letter-spacing:0;margin:20px 0 10px}
+  .step p{font-size:15px;font-weight:350;letter-spacing:0;line-height:1.5}
+  .step h3,.step p{transition:opacity .6s ease calc(var(--d,0s) + .1s),transform .6s ease calc(var(--d,0s) + .1s)}
+  .step:not(.on) h3,.step:not(.on) p{opacity:.3;transform:translateY(8px)}
+  .step.on .num{background:var(--orange);border-color:var(--orange);color:#fff}
+  /* tramo entre paradas: riel gris + relleno naranja */
+  .step::before,.step::after{content:"";position:absolute;top:23px;left:60px;right:-20px;height:2px}
+  .step + .step::before,.step + .step::after{left:92px}
+  .step::before{background:var(--sage)}
+  .step::after{background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .6s ease calc(var(--d,0s) + .3s)}
+  .step.on::after{transform:scaleX(1)}
+  .step:last-child::before,.step:last-child::after{display:none}
+  /* en computadora los tres entran juntos: se encienden en orden */
+  .step:nth-child(2){--d:.9s}
+  .step:nth-child(3){--d:1.8s}
 
   /* ---------- app / macros ---------- */
   .app-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
@@ -393,8 +415,8 @@
   .form-full{grid-column:1/-1}
   .form-field{display:flex;flex-direction:column;gap:6px}
   .form-field label{
-    font-family:var(--mono);font-size:10px;letter-spacing:.06em;
-    color:var(--clay);opacity:.6;
+    font-family:var(--mono);font-size:12px;letter-spacing:.06em;
+    color:var(--clay);opacity:.75;
   }
   .select-wrap{position:relative}
   .select-wrap::after{
@@ -406,7 +428,7 @@
     width:100%;padding:11px 14px;
     background:var(--stone);
     border:1px solid transparent;border-radius:12px;
-    font-family:var(--sans);font-size:14px;color:var(--clay);
+    font-family:var(--sans);font-size:16px;color:var(--clay);   /* 16 px: con menos, Safari hace zoom al tocar el campo */
     letter-spacing:0;outline:none;
     -webkit-appearance:none;appearance:none;
     transition:border-color .15s ease,background .15s ease;
@@ -418,9 +440,9 @@
   .form-field input::placeholder{color:var(--gray)}
   .form-grid [hidden],.form-error[hidden]{display:none}
   .form-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;letter-spacing:0;color:var(--clay);cursor:pointer}
-  .form-check input{width:18px;height:18px;margin-top:1px;flex:none;accent-color:var(--clay)}
+  .form-check input{width:22px;height:22px;margin-top:1px;flex:none;accent-color:var(--clay)}
   .form-check a{color:inherit;text-decoration:underline}
-  .form-help{font-size:12px;color:var(--gray)}
+  .form-help{font-size:13px;color:var(--clay);opacity:.75}
   .form-error{color:#b3261e;font-size:14px;margin:0 0 8px}
   .form-submit{
     width:100%;text-align:center;padding:14px;font-size:15px;
@@ -465,19 +487,22 @@
     .app-completa{margin-top:72px}
     .flujo{display:block}
     .flujo-der{display:none}
+    /* celular: los 5 bloques uno debajo de otro, cada uno con su teléfono */
     .flujo-pasos{padding:0}
-    .flujo-paso{flex-wrap:wrap;padding-bottom:56px;opacity:1}
+    .flujo-paso{flex-wrap:wrap;gap:14px;padding-bottom:64px;opacity:1}
+    .flujo-paso:last-child{padding-bottom:0}
     .flujo-paso > div:not(.tel){flex:1;min-width:0}
-    .flujo-paso h3{font-size:24px;margin-top:6px}
-    .flujo-paso .tel{display:block;width:min(74vw,290px);margin:24px auto 0;flex-basis:auto}
+    .flujo-paso h3{font-size:24px;line-height:1.15;margin:6px 0 8px;max-width:none}
+    .flujo-paso p{font-size:16px;line-height:1.5;max-width:none}
+    .flujo-paso .tel{display:block;width:min(72vw,280px);margin:20px auto 0;flex-basis:auto}
     .flujo-paso .tel img{opacity:1}
   }
   /* opciones de un toque (radios con forma de botón) */
   .chips{border:0;padding:0;margin:0;min-width:0;display:flex;flex-wrap:wrap;gap:8px}
-  .chips legend{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--clay);opacity:.6;margin-bottom:8px;padding:0;width:100%}
+  .chips legend{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--clay);opacity:.75;margin-bottom:8px;padding:0;width:100%}
   .chips label{position:relative;cursor:pointer}
   .chips input{position:absolute;opacity:0;width:1px;height:1px}
-  .chips span{display:inline-block;padding:10px 16px;border-radius:999px;background:var(--stone);border:1px solid transparent;font-size:14px;color:var(--clay);transition:background .15s ease,border-color .15s ease}
+  .chips span{display:inline-block;padding:12px 16px;border-radius:999px;background:var(--stone);border:1px solid transparent;font-size:14px;color:var(--clay);transition:background .15s ease,border-color .15s ease}
   .chips label:hover span{border-color:var(--clay)}
   .chips input:checked + span{background:var(--orange-ink);color:var(--parchment)}
   .chips input:focus-visible + span{outline:3px solid var(--clay);outline-offset:2px}
@@ -493,17 +518,22 @@
   .historia-in{max-width:680px}
   .historia h2{font-size:clamp(28px,3vw,36px);font-weight:700;line-height:1.15;margin:14px 0 18px}
   .historia p{font-size:17px;line-height:1.55;margin-bottom:14px}
-  .historia .firma{font-weight:500;margin-top:8px}
+  .historia .firma{font-weight:500;margin-top:8px;display:flex;align-items:center;gap:14px}
+  .historia .firma img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
   .faq{padding:96px 0}
   .faq-in{max-width:760px}
   .faq h2{font-size:clamp(28px,3vw,36px);font-weight:700;margin:14px 0 24px}
-  .faq details{border-top:1px solid var(--clay);padding:18px 0}
+  .faq details{border-top:1px solid var(--clay);padding:6px 0}
   .faq details:last-child{border-bottom:1px solid var(--clay)}
-  .faq summary{cursor:pointer;font-size:17px;font-weight:500;list-style-position:outside}
-  .faq details p{margin-top:10px;font-size:16px;line-height:1.55;opacity:.85}
+  .faq summary{cursor:pointer;font-size:17px;font-weight:500;list-style-position:inside;padding:12px 0}
+  .faq details p{margin:0 0 12px;font-size:16px;line-height:1.55;opacity:.85}
+  .faq details ul{margin:0 0 12px;padding-left:20px;font-size:16px;line-height:1.55;opacity:.85}
+  .faq details li + li{margin-top:8px}
+  .faq details strong{font-weight:600}
   .cta-fija{display:none}
   @media(max-width:640px){
     .historia,.faq{padding:64px 0}
+    .faq{padding-top:24px}   /* viene justo después del formulario: sin esto quedaba un hueco de ~180 px */
     .cta-fija{
       display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:50;
       background:var(--orange-ink);color:var(--parchment);text-align:center;text-decoration:none;
@@ -520,12 +550,12 @@
   .foot-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-bottom:48px}
   footer .brand{color:var(--parchment)}
   .foot-grid nav{display:flex;gap:28px}
-  .foot-grid nav a{text-decoration:none;font-size:14px;letter-spacing:0;transition:color .2s}
+  .foot-grid nav a{display:inline-block;padding:12px 8px;margin:0 -8px;text-decoration:none;font-size:15px;letter-spacing:0;transition:color .2s}
   .foot-grid nav a:hover{color:var(--parchment)}
   .foot-base{
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     border-top:1px solid rgba(252,250,245,.25);padding-top:24px;
-    font-family:var(--mono);font-size:11px;letter-spacing:.03em;
+    font-family:var(--mono);font-size:12px;letter-spacing:.03em;
   }
 
   /* ---------- reveal ---------- */
@@ -537,9 +567,14 @@
     .wrap{padding:0 24px}
     .app-grid{grid-template-columns:1fr}
     .hero{--hero-w:min(100% - 48px, max(calc(100svh - 380px), 440px))}
-    .steps{grid-template-columns:1fr;border-top:none}
-    .step{border-right:none;border-top:1px solid var(--clay);padding:28px 0 28px}
-    .step + .step{padding-left:0}
+    .steps{grid-template-columns:1fr}
+    .step,.step + .step{display:grid;grid-template-columns:48px 1fr;column-gap:18px;padding:0 0 40px}
+    .step .num{grid-row:1 / span 2}
+    .step h3{margin:10px 0 8px}
+    .step::before,.step::after,.step + .step::before,.step + .step::after{top:60px;bottom:12px;left:23px;right:auto;width:2px;height:auto}
+    .step::after{transform:scaleY(0);transform-origin:top}
+    .step.on::after{transform:scaleY(1)}
+    .step:nth-child(n){--d:0s}
     section{padding:72px 0}
     .hero{padding:20px 0 40px}
   }
@@ -549,8 +584,9 @@
       position:absolute;top:64px;left:12px;right:12px;
       background:var(--parchment);
       border:1px solid var(--clay);border-radius:24px;
-      flex-direction:column;padding:24px;gap:18px;
+      flex-direction:column;padding:16px 24px;gap:0;
     }
+    .nav-links a{display:block}   /* en el menú del celular cada enlace mide 44 px de alto */
     .nav-links.open{display:flex}
     .menu-toggle{display:block}
     /* se recorta el padding, NO el tamano: por debajo de 18.66px el boton
@@ -561,6 +597,8 @@
     .hero{padding:12px 0 40px;--hero-w:100%}
     .hero-stage{border-radius:0;border-left:none;border-right:none}
     .hero-caption{width:calc(100% - 48px);margin-top:28px}
+    .hero-caption h1{font-size:clamp(34px,10vw,42px);line-height:1.05}   /* era 26 px: más chico que los h2 */
+    .step p{font-size:16px}
       }
 </style>
 </head>
@@ -591,21 +629,23 @@
            H.264 con calidad idéntica; H.264 queda de red de seguridad.
            HEVC va primero porque en Apple y en la mayoría de equipos con
            decodificador por hardware evita cargar la CPU a 2160p. -->
+      <!-- Celular (≤767 px): versión de 720 px, ~1 MB. Sin ella un iPhone bajaba la HEVC de 2160 (37 MB) para verla a ~375 px. -->
       <video
-        poster="assets/hero-plato-bascula-2160.jpg"
+        poster="assets/hero-plato-bascula-1080.webp"
         autoplay muted loop playsinline
         preload="auto"
-        aria-label="Un plato COSECHA se arma sobre una báscula: salmón al pastor, camote tatemado y guacamole, hasta 470 gramos">
+        aria-label="Un plato Cosecha se arma sobre una báscula: salmón al pastor, camote tatemado y guacamole, hasta 470 gramos">
+        <source src="assets/hero-plato-bascula-720.mp4" type="video/mp4" media="(max-width: 767px)">
         <source src="assets/hero-plato-bascula-2160.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L150.90"'>
         <source src="assets/hero-plato-bascula-2160.av1.mp4"  type='video/mp4; codecs="av01.0.08M.08"'>
         <source src="assets/hero-plato-bascula-2160.mp4"      type="video/mp4">
       </video>
     </div>
     <div class="hero-caption">
-      <h1 class="display">Come bien sin pensarlo.</h1>
-      <p>Tu plato llega pesado al gramo para tus macros, con alta cocina mexicana. Y la app gratis lleva tu diario de comida y tu entrenamiento, aunque ese día no vengas. Come rico. Avanza exacto.</p>
+      <h1 class="display">Sal a comer sin salirte de tu&nbsp;plan.</h1>
+      <p>Restauración saludable, armamos tu plato con las porciones que tu cuerpo necesita.</p>
       <a class="invite-cta hero-cta" href="#registro">
-        <span>Quiero probar la app</span>
+        <span>Quiero acceso anticipado</span>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
       <p class="invite-note">ACCESO ANTICIPADO · PRÓXIMAMENTE EN MÉXICO</p>
@@ -615,8 +655,8 @@
   <!-- CINTA DE CÓDIGOS -->
   <div class="codes" aria-hidden="true">
     <div class="codes-track">
-      <span>PR-01® Proteína</span><span>VG-02® Vegetal</span><span>CB-03® Carbohidrato</span><span>GR-04® Grasa buena</span><span>Salmón al pastor con achiote</span><span>Tenderloin al mole verde</span><span>Pollo al cilantro y limón</span>
-      <span>PR-01® Proteína</span><span>VG-02® Vegetal</span><span>CB-03® Carbohidrato</span><span>GR-04® Grasa buena</span><span>Salmón al pastor con achiote</span><span>Tenderloin al mole verde</span><span>Pollo al cilantro y limón</span>
+      <span>Comida rica y balanceada</span><span>Platos a tus macros</span><span>Porciones pesadas en báscula</span><span>Usa el plan de tu nutriólogo</span><span>Diario de comida y entrenamiento</span><span>App gratis</span><span>Próximamente en México</span>
+      <span>Comida rica y balanceada</span><span>Platos a tus macros</span><span>Porciones pesadas en báscula</span><span>Usa el plan de tu nutriólogo</span><span>Diario de comida y entrenamiento</span><span>App gratis</span><span>Próximamente en México</span>
     </div>
   </div>
 
@@ -625,24 +665,23 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <span class="kicker">CÓMO FUNCIONA</span>
-        <h2>Tu objetivo, traducido a gramos</h2>
+        <h2>Tu objetivo, traducido a porciones</h2>
         <p>Tres pasos entre tu meta y tu plato. La inteligencia está en la cocina, no en tu cabeza.</p>
       </div>
-      <div class="steps reveal">
+      <div class="steps">
         <div class="step">
-          <span class="num">01</span>
+          <span class="num">1</span>
           <h3>Registra tu perfil</h3>
-          <p>Peso, estatura, actividad y objetivo: perder grasa, ganar músculo o rendir más. Dos minutos, una sola vez.</p>
+          <p>Dos minutos, una sola vez.</p>
         </div>
         <div class="step">
-          <span class="num">02</span>
+          <span class="num">2</span>
           <h3>Calculamos por ti</h3>
-          <p>La app convierte tu perfil en calorías y macros exactos por comida — o ingresa directo el plan de tu nutriólogo. Cada plato se ajusta a tus números en tiempo real.</p>
+          <p>La app usa tu perfil o el plan de tu nutriólogo para adaptar el plato a los macros que necesitas. Así, tu plato queda balanceado y pensado para tu objetivo.</p>
         </div>
         <div class="step">
-          <span class="num">03</span>
+          <span class="num">3</span>
           <h3>La cocina ejecuta</h3>
-          <p>Gramajes precisos en cocina abierta con sistema modular. Ves tu plato armarse frente a ti, al gramo.</p>
         </div>
       </div>
     </div>
@@ -653,11 +692,11 @@
     <div class="wrap app-focus">
       <div class="sec-head reveal">
         <span class="kicker">LA APP</span>
-        <h2>Tus macros, en vivo <span style="white-space:nowrap">y al gramo</span></h2>
-        <p>Agrega guacamole y mira subir tus grasas al instante. Sin hojas de cálculo.</p>
+        <h2>La tranquilidad de seguir tu plan</h2>
+        <p>Cada plato se ajusta a tus macros y se suma solo a tu día.</p>
       </div>
       <div class="app-stage reveal">
-        <div class="phone phone--foto" role="img" aria-label="Una mano sostiene un teléfono con la app COSECHA: se crea el perfil, se arma el plato y los macros cambian hasta llegar al diario">
+        <div class="phone phone--foto" role="img" aria-label="Una mano sostiene un teléfono con la app Cosecha: se crea el perfil, se arma el plato y los macros cambian hasta llegar al diario">
         <div class="screen">
           <video class="demo-app" src="assets/app/demo-app.mp4" poster="assets/app/demo-app-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
         </div>
@@ -669,49 +708,55 @@
     <div class="wrap app-completa">
       <div class="sec-head reveal">
         <span class="kicker">UNA APP PARA TODO TU DÍA</span>
-        <h2>También lo que comes en casa y tu entreno</h2>
-        <p>Gratis y funciona aunque ese día no vengas.</p>
+        <h2>Un solo lugar para entrenar, comer y ver cómo&nbsp;avanzas.</h2>
+        <p>Gratis, vengas o no a Cosecha: tu rutina, tu diario de comida y tu progreso.</p>
       </div>
       <div class="flujo">
         <div class="flujo-pasos">
           <article class="flujo-paso on">
-            <span class="flujo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></svg></span>
-            <div><h3>Escanea lo que comes fuera de Cosecha</h3><p>Apunta al código de barras y se anota con sus macros.</p></div>
-            <div class="tel"><div class="tel-pantalla"><img src="assets/app/pantalla-1-escaner.webp" width="750" height="1450" class="on" loading="lazy" decoding="async" alt="App Cosecha, escáner: la cámara apunta al código de barras de una barra de proteína dentro del marco naranja"></div></div>
-          </article>
-          <article class="flujo-paso">
-            <span class="flujo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h10.5A2.5 2.5 0 0 1 19 6.5V20H8.5A2.5 2.5 0 0 1 6 17.5z"/><path d="M6 17.5A2.5 2.5 0 0 1 8.5 15H19"/></svg></span>
-            <div><h3>Tu día completo, en un solo lugar</h3><p>Tu plato Cosecha y lo de casa se suman en tus macros.</p></div>
-            <div class="tel"><div class="tel-pantalla"><img src="assets/app/pantalla-2-dia.webp" width="750" height="1450" class="on" loading="lazy" decoding="async" alt="App Cosecha, Diario: huevo revuelto en el desayuno y el plato Cosecha en la comida; 980 de 2925 kcal en el día"></div></div>
-          </article>
-          <article class="flujo-paso">
             <span class="flujo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></span>
-            <div><h3>Rutinas listas para tu nivel</h3><p>Principiante, intermedio o avanzado: eliges y empiezas.</p></div>
+            <div><h3>Rutinas listas para tu&nbsp;nivel</h3><p>Principiante, intermedio o avanzado: eliges una y empiezas hoy.</p></div>
             <div class="tel"><div class="tel-pantalla"><img src="assets/app/pantalla-3-rutinas.webp" width="750" height="1450" class="on" loading="lazy" decoding="async" alt="App Cosecha, Entrenar: rutinas Cosecha por nivel principiante, intermedio y avanzado"></div></div>
           </article>
           <article class="flujo-paso">
             <span class="flujo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M9.5 3h5"/></svg></span>
-            <div><h3>El descanso corre solo</h3><p>Palomeas la serie y el cronómetro arranca; te avisa al terminar.</p></div>
+            <div><h3>Gestiona tu rutina</h3><p>Palomeas cada serie y el descanso corre solo. Si ya tienes tu rutina, la armas tú.</p></div>
             <div class="tel"><div class="tel-pantalla"><img src="assets/app/pantalla-4-descanso.webp" width="750" height="1450" class="on" loading="lazy" decoding="async" alt="App Cosecha, sesión en vivo: descanso de 2:26 corriendo y la siguiente serie de sentadilla con barra"></div></div>
           </article>
           <article class="flujo-paso">
             <span class="flujo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M6.5 16v-3M11 16V9M15.5 16V6"/><path d="M5 9.5 10 6l3.5 2L19 4"/></svg></span>
-            <div><h3>Ve cómo vas subiendo</h3><p>Tu historial y tus pesos, semana a semana.</p></div>
+            <div><h3>Ve cómo vas avanzando</h3><p>Lo que cargas en cada sesión, semana a semana.</p></div>
             <div class="tel"><div class="tel-pantalla"><img src="assets/app/pantalla-5-progreso.webp" width="750" height="1450" class="on" loading="lazy" decoding="async" alt="App Cosecha, Progreso: volumen por sesión que sube de 960 a 1,200 kg en tres semanas"></div></div>
+          </article>
+          <article class="flujo-paso">
+            <span class="flujo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h10.5A2.5 2.5 0 0 1 19 6.5V20H8.5A2.5 2.5 0 0 1 6 17.5z"/><path d="M6 17.5A2.5 2.5 0 0 1 8.5 15H19"/></svg></span>
+            <div><h3>Lleva tu diario de comida</h3><p>Tu plato Cosecha y lo que comes en casa se suman en tus macros del día.</p></div>
+            <div class="tel"><div class="tel-pantalla"><img src="assets/app/pantalla-2-dia.webp" width="750" height="1450" class="on" loading="lazy" decoding="async" alt="App Cosecha, Diario: huevo revuelto en el desayuno y el plato Cosecha en la comida; 980 de 2925 kcal en el día"></div></div>
+          </article>
+          <article class="flujo-paso">
+            <span class="flujo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></svg></span>
+            <div><h3>Escanea para hacerlo más fácil</h3><p>Apuntas al código de barras y se anota solo, con sus macros.</p></div>
+            <div class="tel"><div class="tel-pantalla"><img src="assets/app/pantalla-1-escaner.webp?v=2" width="750" height="1450" class="on" loading="lazy" decoding="async" alt="App Cosecha, escáner: la cámara apunta al código de barras de una barra de proteína dentro del marco naranja"></div></div>
+          </article>
+          <article class="flujo-paso">
+            <span class="flujo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5h6v3H9z"/><path d="M15 5h2.5A1.5 1.5 0 0 1 19 6.5v13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-13A1.5 1.5 0 0 1 6.5 5H9"/><path d="m9 13.5 2 2 4-4"/></svg></span>
+            <div><h3>Usa el plan de tu&nbsp;nutriólogo</h3><p>Ingresas los macros que te dio y cada plato se adapta a ellos.</p></div>
+            <div class="tel"><div class="tel-pantalla"><img src="assets/app/pantalla-6-nutriologo.webp" width="750" height="1450" class="on" loading="lazy" decoding="async" alt="App Cosecha, Tu perfil: macros del nutriólogo ingresados a mano, 40 g de proteína, 55 g de carbohidratos y 15 g de grasa por comida, 515 kcal"></div></div>
           </article>
         </div>
         <div class="flujo-der">
           <div class="tel"><div class="tel-pantalla">
-            <img src="assets/app/pantalla-1-escaner.webp" width="750" height="1450" class="on" decoding="async" alt="App Cosecha, escáner: la cámara apunta al código de barras de una barra de proteína dentro del marco naranja">
-            <img src="assets/app/pantalla-2-dia.webp" width="750" height="1450" loading="lazy" decoding="async" alt="App Cosecha, Diario: huevo revuelto en el desayuno y el plato Cosecha en la comida; 980 de 2925 kcal en el día">
-            <img src="assets/app/pantalla-3-rutinas.webp" width="750" height="1450" loading="lazy" decoding="async" alt="App Cosecha, Entrenar: rutinas Cosecha por nivel principiante, intermedio y avanzado">
-            <img src="assets/app/pantalla-4-descanso.webp" width="750" height="1450" loading="lazy" decoding="async" alt="App Cosecha, sesión en vivo: descanso de 2:26 corriendo y la siguiente serie de sentadilla con barra">
-            <img src="assets/app/pantalla-5-progreso.webp" width="750" height="1450" loading="lazy" decoding="async" alt="App Cosecha, Progreso: volumen por sesión que sube de 960 a 1,200 kg en tres semanas">
+            <img class="on" src="assets/app/pantalla-3-rutinas.webp" width="750" height="1450" decoding="async" alt="App Cosecha, Entrenar: rutinas Cosecha por nivel principiante, intermedio y avanzado">
+            <img loading="lazy" src="assets/app/pantalla-4-descanso.webp" width="750" height="1450" decoding="async" alt="App Cosecha, sesión en vivo: descanso de 2:26 corriendo y la siguiente serie de sentadilla con barra">
+            <img loading="lazy" src="assets/app/pantalla-5-progreso.webp" width="750" height="1450" decoding="async" alt="App Cosecha, Progreso: volumen por sesión que sube de 960 a 1,200 kg en tres semanas">
+            <img loading="lazy" src="assets/app/pantalla-2-dia.webp" width="750" height="1450" decoding="async" alt="App Cosecha, Diario: huevo revuelto en el desayuno y el plato Cosecha en la comida; 980 de 2925 kcal en el día">
+            <img loading="lazy" src="assets/app/pantalla-1-escaner.webp?v=2" width="750" height="1450" decoding="async" alt="App Cosecha, escáner: la cámara apunta al código de barras de una barra de proteína dentro del marco naranja">
+            <img loading="lazy" src="assets/app/pantalla-6-nutriologo.webp" width="750" height="1450" decoding="async" alt="App Cosecha, Tu perfil: macros del nutriólogo ingresados a mano, 40 g de proteína, 55 g de carbohidratos y 15 g de grasa por comida, 515 kcal">
           </div></div>
         </div>
       </div>
       <p class="app-completa-cta reveal">
-        <a class="invite-cta" href="#registro"><span>Quiero probar la app</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a class="invite-cta" href="#registro"><span>Quiero acceso anticipado</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </p>
     </div>
   </section>
@@ -721,10 +766,11 @@
   <section id="historia" class="historia">
     <div class="wrap historia-in reveal">
       <span class="kicker">POR QUÉ EXISTE COSECHA</span>
-      <h2>Lo hice porque yo lo necesitaba.</h2>
-      <p>Entreno y me estoy preparando para competir en culturismo. Mi problema nunca fue saber qué comer: era salir a comer. Cada invitación terminaba igual: romper la dieta o quedarme en casa con mi tupper.</p>
-      <p>Cosecha es el lugar que yo quería encontrar: un plato rico, pesado al gramo para tu objetivo, sin tener que pensarlo.</p>
-      <p class="firma">— Roberto Espejel, fundador</p>
+      <h2>Lo que me hubiera gustado tener cuando empecé.</h2>
+      <p>Cuando empecé a entrenar no sabía qué comer ni en qué porciones. Aprendí sobre la marcha, y ese camino entre empezar y hacerlo bien fue más largo de lo que tenía que ser.</p>
+      <p>Cosecha nace de ahí. Si vas empezando, te orientamos para que lleves una dieta equilibrada. Si ya tienes un plan, lo seguimos plato por plato para que comas tranquilo.</p>
+      <p>No tienes que aprenderlo solo. <a href="#registro">Únete a la lista</a> y sé de los primeros en probar Cosecha.</p>
+      <p class="firma"><img src="assets/roberto-firma.webp" alt="" width="64" height="64" loading="lazy" decoding="async">— Roberto Espejel</p>
     </div>
   </section>
 
@@ -781,7 +827,7 @@
         </div>
 
         <p class="form-error" id="form-error" role="alert" hidden></p>
-        <button type="submit" class="btn btn-primary form-submit">Quiero probar la app →</button>
+        <button type="submit" class="btn btn-primary form-submit">Entrar a la lista →</button>
       </form>
 
       <div class="form-success" id="form-success" tabindex="-1">
@@ -836,11 +882,20 @@
       <h2>Lo que nos preguntan</h2>
       <details>
         <summary>¿Qué es Cosecha?</summary>
-        <p>Cosecha es un restaurante fitness por abrir en México. Tu plato se arma al gramo para tus macros (proteína, carbohidratos y grasas), con alta cocina mexicana. Además tiene una app gratis con diario de comida y registro de entrenamiento.</p>
+        <p>Cosecha es un restaurante saludable por abrir en México. Buscamos hacer comida rica y balanceada: tu plato se arma con las porciones que piden tus macros (proteína, carbohidratos y grasas). Además tiene una app gratis con diario de comida y registro de entrenamiento.</p>
+      </details>
+      <details>
+        <summary>¿Para quién es Cosecha?</summary>
+        <p><strong>Para quien quiere comer rico sin sacrificar sus objetivos.</strong> Antes que nada, Cosecha es un restaurante donde se come bien; que el plato vaya con tu plan es lo que lo hace distinto.</p>
+        <ul>
+          <li><strong>Si vas empezando.</strong> Quieres comer mejor, pero no sabes qué ni en qué porciones. La app te sugiere tus porciones según tu objetivo y en Cosecha comes un plato rico y balanceado desde el primer día, sin tener que aprenderlo todo antes.</li>
+          <li><strong>Si ya tienes un plan.</strong> Sabes lo que necesitas, o te lo dio tu nutriólogo, y te falta un lugar que lo cumpla sin que comas aburrido. Ingresas tus macros, la cocina adapta tu plato a ellos y tú no tienes que estar detrás de nadie.</li>
+          <li><strong>Si tu agenda no te da tiempo.</strong> Entre juntas, pendientes y traslados, lo primero que sacrificas es comer bien. Pides, comes rico y sigues con tu día, sin descuidar tu alimentación ni tu salud.</li>
+        </ul>
       </details>
       <details>
         <summary>¿Dónde y cuándo abre?</summary>
-        <p>Todavía no tiene fecha. Estamos eligiendo entre Puebla y Ciudad de México según quién se une a la lista de acceso anticipado.</p>
+        <p>Todavía no hay fecha. Únete a la lista y te avisamos por WhatsApp antes que a nadie, junto con la ciudad donde abrimos.</p>
       </details>
       <details>
         <summary>¿Cuánto cuesta la app?</summary>
@@ -851,17 +906,13 @@
         <p>No. Puedes pedir un plato del menú sin usar tecnología, ajustar las porciones tú mismo o dejar que la app calcule el plato con tus macros.</p>
       </details>
       <details>
-        <summary>¿Cómo se calculan los macros?</summary>
-        <p>Cada ingrediente se pesa y sus macros salen de una tabla de ingredientes con fuentes. Son estimaciones que te ayudan a seguir tu plan.</p>
-      </details>
-      <details>
         <summary>¿Sustituye a un nutriólogo o a un tratamiento médico?</summary>
         <p>No. Cosecha te ayuda a comer de acuerdo con tu objetivo, pero no es un tratamiento médico. Si tienes alguna condición de salud, sigue las indicaciones de tu médico o nutriólogo; en la app puedes ingresar directamente el plan que te dio.</p>
       </details>
     </div>
   </section>
 
-  <a class="cta-fija" id="cta-fija" href="#registro" aria-hidden="true" tabindex="-1">Quiero probar la app →</a>
+  <a class="cta-fija" id="cta-fija" href="#registro" aria-hidden="true" tabindex="-1">Quiero acceso anticipado →</a>
 
 </main>
 
@@ -870,16 +921,16 @@
     <div class="foot-grid">
       <div>
         <a class="brand" href="#">COSECHA<i></i></a>
-        <p style="font-size:13px;font-weight:350;max-width:32ch;margin-top:12px;letter-spacing:-0.26px">Alimentación inteligente que transforma tu bienestar.</p>
+        <p style="font-size:15px;font-weight:350;max-width:32ch;margin-top:12px;letter-spacing:0">Sal a comer sin salirte de tu plan.</p>
       </div>
       <nav aria-label="Pie de página">
         <a href="#como">Cómo funciona</a>
         <a href="#app">App</a>
+        <a href="#registro">Acceso anticipado</a>
       </nav>
     </div>
     <div class="foot-base">
       <span>© 2026 COSECHA · MÉXICO</span>
-      <span>PR-01® · VG-02® · CB-03® · GR-04®</span>
     </div>
   </div>
 </footer>
@@ -904,6 +955,17 @@
     });
   },{threshold:.2});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // cómo funciona: cada parada se enciende al llegar a ella (y se queda encendida)
+  // se enciende cuando su parte de arriba pasa el 65% de la pantalla
+  const paradas = [...document.querySelectorAll('.step')];
+  const encender = ()=>{
+    const lim = reduce ? Infinity : innerHeight*.65;
+    paradas.forEach(p=>{ if(p.getBoundingClientRect().top < lim) p.classList.add('on'); });
+    if(paradas.every(p=>p.classList.contains('on'))) removeEventListener('scroll',encender);
+  };
+  addEventListener('scroll',encender,{passive:true});
+  encender();
 
   // cada CTA naranja late tres veces al asomar y despues se calma.
   // El del hero espera mas: si arranca a la vez que el video, compiten.
@@ -1011,7 +1073,7 @@
       // 201 = guardado. 409 = ese correo ya estaba en la lista: para la persona también está dentro.
       if(estado !== 201 && estado !== 409){
         btn.disabled = false;
-        btn.textContent = 'Quiero probar la app →';
+        btn.textContent = 'Entrar a la lista →';
         return fallar(errorBox, 'No pudimos guardar tu registro. Revisa tu conexión e intenta de nuevo.');
       }
       registroId = estado === 201 ? id : null;
@@ -1080,7 +1142,8 @@
       ctaFija.setAttribute('aria-hidden', String(!ver));
       ctaFija.tabIndex = ver ? 0 : -1;
     };
-    new IntersectionObserver(es=>{ heroVisible = es[es.length-1].isIntersecting; pintar(); }).observe(heroCta);
+    // sale hasta que el botón de la portada ya se fue hacia arriba: en la primera pantalla tapaba el título y el texto
+    new IntersectionObserver(es=>{ const e=es[es.length-1]; heroVisible = e.isIntersecting || e.boundingClientRect.top > 0; pintar(); }).observe(heroCta);
     new IntersectionObserver(es=>{ const e = es[es.length-1]; registroVisible = e.isIntersecting || e.boundingClientRect.top < 0; pintar(); }).observe(document.getElementById('registro'));
   }
 
