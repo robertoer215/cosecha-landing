@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-# A-06: agregar la línea Sitemap con el dominio definitivo
+Sitemap: https://cosechamx.com/sitemap.xml

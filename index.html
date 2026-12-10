@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cosecha · Restaurante saludable, platos adaptados a tus necesidades</title>
 <meta name="description" content="Restaurante saludable por abrir en México: comida rica y balanceada, con las porciones que piden tus macros, y una app gratis para tu diario y tu entrenamiento.">
-<!-- Vista previa al compartir (WhatsApp, Instagram, X). A-06: con el dominio, volver absolutas og:image y og:url y agregar canonical. -->
+<link rel="canonical" href="https://cosechamx.com/">
+<!-- Vista previa al compartir (WhatsApp, Instagram, X): direcciones completas, WhatsApp no resuelve rutas relativas. -->
+<meta property="og:url" content="https://cosechamx.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Cosecha">
 <meta property="og:title" content="Cosecha · Sal a comer sin salirte de tu plan">
 <meta property="og:description" content="Restaurante saludable por abrir en México: comida rica y balanceada, con las porciones que piden tus macros, y una app gratis para tu diario y tu entrenamiento.">
-<meta property="og:image" content="assets/og-cosecha.jpg">
+<meta property="og:image" content="https://cosechamx.com/assets/og-cosecha.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Plato Cosecha: salmón al pastor, camote tatemado y guacamole">
@@ -26,7 +28,8 @@
       "@type": "Organization",
       "name": "Cosecha",
       "description": "Restaurante saludable por abrir en México: comida rica y balanceada, con las porciones que piden tus macros, y una app gratis para tu diario y tu entrenamiento.",
-      "logo": "assets/icons/icon.svg",
+      "url": "https://cosechamx.com/",
+      "logo": "https://cosechamx.com/assets/icons/icon-512.png",
       "founder": {
         "@type": "Person",
         "name": "Roberto Espejel"
@@ -36,6 +39,7 @@
     {
       "@type": "WebSite",
       "name": "Cosecha",
+      "url": "https://cosechamx.com/",
       "inLanguage": "es-MX"
     },
     {
@@ -489,12 +493,12 @@
     .flujo-der{display:none}
     /* celular: los 5 bloques uno debajo de otro, cada uno con su teléfono */
     .flujo-pasos{padding:0}
-    .flujo-paso{flex-wrap:wrap;gap:14px;padding-bottom:64px;opacity:1}
+    .flujo-paso{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;row-gap:0;align-items:start;padding-bottom:64px;opacity:1}   /* rejilla: ícono | texto, y el teléfono SIEMPRE en su propio renglón (con flex se subía junto al texto de 402 px en adelante) */
     .flujo-paso:last-child{padding-bottom:0}
-    .flujo-paso > div:not(.tel){flex:1;min-width:0}
+    .flujo-paso > div:not(.tel){min-width:0}
     .flujo-paso h3{font-size:24px;line-height:1.15;margin:6px 0 8px;max-width:none}
     .flujo-paso p{font-size:16px;line-height:1.5;max-width:none}
-    .flujo-paso .tel{display:block;width:min(72vw,280px);margin:20px auto 0;flex-basis:auto}
+    .flujo-paso .tel{display:block;grid-column:1 / -1;justify-self:center;width:min(72vw,280px);margin:24px 0 0}
     .flujo-paso .tel img{opacity:1}
   }
   /* opciones de un toque (radios con forma de botón) */
@@ -736,7 +740,7 @@
           <article class="flujo-paso">
             <span class="flujo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 8.5v7M11 8.5v7M13.5 8.5v7M16 8.5v7"/></svg></span>
             <div><h3>Escanea para hacerlo más fácil</h3><p>Apuntas al código de barras y se anota solo, con sus macros.</p></div>
-            <div class="tel"><div class="tel-pantalla"><img src="assets/app/pantalla-1-escaner.webp?v=2" width="750" height="1450" class="on" loading="lazy" decoding="async" alt="App Cosecha, escáner: la cámara apunta al código de barras de una barra de proteína dentro del marco naranja"></div></div>
+            <div class="tel"><div class="tel-pantalla"><img src="assets/app/pantalla-1-escaner.webp?v=3" width="750" height="1450" class="on" loading="lazy" decoding="async" alt="App Cosecha, escáner: la cámara apunta al código de barras de una barra de proteína dentro del marco naranja"></div></div>
           </article>
           <article class="flujo-paso">
             <span class="flujo-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3.5h6v3H9z"/><path d="M15 5h2.5A1.5 1.5 0 0 1 19 6.5v13a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-13A1.5 1.5 0 0 1 6.5 5H9"/><path d="m9 13.5 2 2 4-4"/></svg></span>
@@ -750,7 +754,7 @@
             <img loading="lazy" src="assets/app/pantalla-4-descanso.webp" width="750" height="1450" decoding="async" alt="App Cosecha, sesión en vivo: descanso de 2:26 corriendo y la siguiente serie de sentadilla con barra">
             <img loading="lazy" src="assets/app/pantalla-5-progreso.webp" width="750" height="1450" decoding="async" alt="App Cosecha, Progreso: volumen por sesión que sube de 960 a 1,200 kg en tres semanas">
             <img loading="lazy" src="assets/app/pantalla-2-dia.webp" width="750" height="1450" decoding="async" alt="App Cosecha, Diario: huevo revuelto en el desayuno y el plato Cosecha en la comida; 980 de 2925 kcal en el día">
-            <img loading="lazy" src="assets/app/pantalla-1-escaner.webp?v=2" width="750" height="1450" decoding="async" alt="App Cosecha, escáner: la cámara apunta al código de barras de una barra de proteína dentro del marco naranja">
+            <img loading="lazy" src="assets/app/pantalla-1-escaner.webp?v=3" width="750" height="1450" decoding="async" alt="App Cosecha, escáner: la cámara apunta al código de barras de una barra de proteína dentro del marco naranja">
             <img loading="lazy" src="assets/app/pantalla-6-nutriologo.webp" width="750" height="1450" decoding="async" alt="App Cosecha, Tu perfil: macros del nutriólogo ingresados a mano, 40 g de proteína, 55 g de carbohidratos y 15 g de grasa por comida, 515 kcal">
           </div></div>
         </div>
@@ -1135,9 +1139,9 @@
   const ctaFija = document.getElementById('cta-fija');
   const heroCta = document.querySelector('.hero-cta');
   if(ctaFija && heroCta){
-    let heroVisible = true, registroVisible = false;
+    let heroVisible = true, registroVisible = false, otroBoton = false;
     const pintar = () => {
-      const ver = !heroVisible && !registroVisible && !formSuccess.classList.contains('show');
+      const ver = !heroVisible && !registroVisible && !otroBoton && !formSuccess.classList.contains('show');
       ctaFija.classList.toggle('ver', ver);
       ctaFija.setAttribute('aria-hidden', String(!ver));
       ctaFija.tabIndex = ver ? 0 : -1;
@@ -1145,6 +1149,9 @@
     // sale hasta que el botón de la portada ya se fue hacia arriba: en la primera pantalla tapaba el título y el texto
     new IntersectionObserver(es=>{ const e=es[es.length-1]; heroVisible = e.isIntersecting || e.boundingClientRect.top > 0; pintar(); }).observe(heroCta);
     new IntersectionObserver(es=>{ const e = es[es.length-1]; registroVisible = e.isIntersecting || e.boundingClientRect.top < 0; pintar(); }).observe(document.getElementById('registro'));
+    // el botón del final de la sección de la app dice lo mismo: mientras se ve, el fijo se esconde (no dos botones iguales encimados)
+    const ctaApp = document.querySelector('.app-completa-cta .invite-cta');
+    if(ctaApp) new IntersectionObserver(es=>{ otroBoton = es[es.length-1].isIntersecting; pintar(); }).observe(ctaApp);
   }
 
   // nav móvil
