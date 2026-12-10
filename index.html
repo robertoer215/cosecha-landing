@@ -702,7 +702,7 @@
       <div class="app-stage reveal">
         <div class="phone phone--foto" role="img" aria-label="Una mano sostiene un teléfono con la app Cosecha: se crea el perfil, se arma el plato y los macros cambian hasta llegar al diario">
         <div class="screen">
-          <video class="demo-app" src="assets/app/demo-app.mp4" poster="assets/app/demo-app-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <video class="demo-app" src="assets/app/demo-app.mp4?v=2" poster="assets/app/demo-app-inicio.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
         </div>
         <img class="foto-mano" src="assets/app/mano-telefono.webp" width="922" height="1252" alt="" decoding="async" loading="lazy">
       </div>
@@ -995,12 +995,16 @@
   }
 
   // ---------- video de la app real dentro del teléfono: solo corre mientras se ve ----------
-  // Grabación de la app v4 con perfil ficticio y precios ocultos (guion: marca/fotos-landing/grabar-demo-app.cjs).
-  // Con movimiento reducido se queda el póster (el plato ya en el diario).
+  // Grabación de la app v4 con perfil ficticio y precios ocultos, cuadro por cuadro (guion: marca/fotos-landing/grabar-demo-app-fluido.cjs).
+  // El póster es el primer cuadro y el video termina disolviéndose en él: ni el arranque ni la repetición dan brinco.
   const demo=document.querySelector('.phone--foto .demo-app');
+  if(demo && reduce) demo.poster='assets/app/demo-app-poster.webp';   // con movimiento reducido: imagen fija del final (el plato ya en el diario)
   if(demo && !reduce){
-    new IntersectionObserver(es=>es.forEach(e=> e.isIntersecting ? demo.play().catch(()=>{}) : demo.pause()),{threshold:.3})
-      .observe(demo.closest('.phone--foto'));
+    const tel=demo.closest('.phone--foto');
+    // empieza a bajarse una pantalla antes de llegar, para que al verse ya esté listo
+    const antes=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ demo.preload='auto'; demo.load(); antes.disconnect(); } },{rootMargin:'100% 0px'});
+    antes.observe(tel);
+    new IntersectionObserver(es=>es.forEach(e=> e.isIntersecting ? demo.play().catch(()=>{}) : demo.pause()),{threshold:.3}).observe(tel);
   }
 
   // formulario de early access en dos pasos → Supabase.
