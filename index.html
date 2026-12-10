@@ -1000,11 +1000,13 @@
   const demo=document.querySelector('.phone--foto .demo-app');
   if(demo && reduce) demo.poster='assets/app/demo-app-poster.webp';   // con movimiento reducido: imagen fija del final (el plato ya en el diario)
   if(demo && !reduce){
-    const tel=demo.closest('.phone--foto');
-    // empieza a bajarse una pantalla antes de llegar, para que al verse ya esté listo
-    const antes=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ demo.preload='auto'; demo.load(); antes.disconnect(); } },{rootMargin:'100% 0px'});
+    const tel=demo.closest('.phone--foto'); let aLaVista=false;
+    const toca=()=>{ aLaVista ? demo.play().catch(()=>{}) : demo.pause(); };
+    // empieza a bajarse una pantalla antes de llegar, para que al verse ya esté listo.
+    // Solo si todavía no arrancó: si se llega de golpe a la sección (ancla o recarga), play() ya lo está cargando y un load() lo dejaría en pausa.
+    const antes=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ antes.disconnect(); if(demo.readyState===0 && demo.paused){ demo.preload='auto'; demo.load(); toca(); } } },{rootMargin:'100% 0px'});
     antes.observe(tel);
-    new IntersectionObserver(es=>es.forEach(e=> e.isIntersecting ? demo.play().catch(()=>{}) : demo.pause()),{threshold:.3}).observe(tel);
+    new IntersectionObserver(es=>{ aLaVista=es[es.length-1].isIntersecting; toca(); },{threshold:.3}).observe(tel);
   }
 
   // formulario de early access en dos pasos → Supabase.
