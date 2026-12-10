@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Darte de baja · Cosecha</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FCFAF5">
+<link rel="icon" href="assets/icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<style>
+  @font-face{font-family:'Mona Sans';font-style:normal;font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(assets/fonts/mona-sans-latin.woff2) format('woff2')}
+  @font-face{font-family:'Hubot Sans';font-style:normal;font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(assets/fonts/hubot-sans-latin.woff2) format('woff2')}
+  :root{--clay:#5F2D0E;--orange-ink:#AE511C;--orange-deep:#8F400F;--ember-dot:#D2691E;--parchment:#FCFAF5}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Mona Sans',ui-sans-serif,system-ui,sans-serif;background:var(--parchment);color:var(--clay);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  header{max-width:560px;margin:0 auto;padding:28px 24px 0}
+  .brand{font-family:'Hubot Sans',ui-sans-serif,system-ui,sans-serif;font-size:20px;font-weight:600;text-decoration:none;letter-spacing:.02em;display:inline-flex;align-items:center;gap:4px;min-height:44px}
+  .brand i{width:7px;height:7px;border-radius:50%;background:var(--ember-dot)}
+  main{max-width:560px;margin:0 auto;padding:56px 24px 96px}
+  h1{font-family:'Hubot Sans',ui-sans-serif,system-ui,sans-serif;font-size:clamp(28px,7vw,40px);line-height:1.1;font-weight:700;margin-bottom:16px}
+  p{margin-bottom:24px}
+  button{font:inherit;font-weight:600;background:var(--orange-ink);color:#fff;border:0;border-radius:999px;padding:14px 28px;min-height:48px;cursor:pointer}
+  button:hover{background:var(--orange-deep)}
+  button:disabled{opacity:.5;cursor:default}
+  [hidden]{display:none}
+</style>
+</head>
+<body>
+<header><a class="brand" href="/">COSECHA<i></i></a></header>
+<main>
+  <section id="pregunta">
+    <h1>¿Quieres salir de la lista de Cosecha?</h1>
+    <p>Si te das de baja, ya no te escribimos ni por correo ni por WhatsApp.</p>
+    <button type="button" id="boton">Darme de baja</button>
+  </section>
+  <section id="listo" hidden>
+    <h1>Listo, ya no estás en la lista.</h1>
+    <p>Si cambias de opinión, puedes volver a unirte cuando quieras en <a href="/">cosechamx.com</a>.</p>
+  </section>
+  <p id="error" role="alert" hidden></p>
+</main>
+<script>
+  // A-07a: el enlace "date de baja aquí" del correo trae ?id=<uuid>. Se pide un toque para que los
+  // revisores automáticos de correo (que abren los enlaces solos) no den de baja a nadie por accidente.
+  const id = new URLSearchParams(location.search).get('id');
+  const boton = document.getElementById('boton'), error = document.getElementById('error');
+  const fallar = t => { error.textContent = t; error.hidden = false; boton.disabled = false; };
+  if (!id) { boton.hidden = true; fallar('A este enlace le falta información. Usa el enlace "date de baja aquí" del correo que te mandamos.'); }
+  boton.addEventListener('click', async () => {
+    boton.disabled = true; error.hidden = true;
+    try {
+      const r = await fetch('https://gxqlvgsxpqbukbhempar.supabase.co/functions/v1/baja', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id })
+      });
+      if (!r.ok) throw new Error(r.status);
+      document.getElementById('pregunta').hidden = true;
+      document.getElementById('listo').hidden = false;
+    } catch {
+      fallar('No pudimos darte de baja. Inténtalo de nuevo en un momento o contesta el correo de bienvenida y lo hacemos por ti.');
+    }
+  });
+</script>
+</body>
+</html>
