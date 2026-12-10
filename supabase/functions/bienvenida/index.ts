@@ -50,7 +50,7 @@ Deno.serve(async (req) => {
   });
   if (!envio.ok) {
     console.error('resend', envio.status, await envio.text());
-    await db(`early_access?id=eq.${id}`, { bienvenida_enviada: null }); // libera el registro para reintentar
+    await db(`early_access?id=eq.${id}&select=id`, { bienvenida_enviada: null }); // libera el registro para reintentar
     return new Response('no se pudo enviar', { status: 502 });
   }
   return new Response('enviado');
