@@ -517,6 +517,7 @@
   .paso2-gracias{margin-top:24px}
   .compartir{margin-top:28px;padding-top:24px;border-top:1px solid var(--clay)}
   .compartir p{margin-bottom:14px}
+  .btn-wa{display:inline-block;margin:6px 0 4px;text-decoration:none}
   .btn-compartir{display:inline-block;background:var(--orange-ink);color:var(--parchment);padding:12px 20px;border-radius:999px;text-decoration:none}
   .historia{padding:96px 0;background:var(--stone)}
   .historia-in{max-width:680px}
@@ -837,8 +838,10 @@
       <div class="form-success" id="form-success" tabindex="-1">
         <span class="kicker">LISTO</span>
         <p class="big">¡Estás dentro!</p>
-        <p id="msg-probador" hidden>Te mandamos el acceso a la app por WhatsApp. Cuando la pruebes, te pediremos tu opinión.</p>
-        <p id="msg-restaurante" hidden>Te avisamos por WhatsApp cuando abramos.</p>
+        <p id="msg-probador" hidden>Toca el botón y manda el mensaje: por ahí te llega tu acceso a la app. Cuando la pruebes, te pediremos tu opinión.</p>
+        <p id="msg-restaurante" hidden>Toca el botón y manda el mensaje: por ahí te avisamos cuando abramos.</p>
+        <!-- A-07b: la persona escribe primero y la función "whatsapp" de Supabase le contesta (gratis en la ventana de servicio). -->
+        <a class="btn btn-primary btn-wa" id="btn-wa" href="https://wa.me/" target="_blank" rel="noopener">Recibe tu acceso por WhatsApp</a>
 
         <!-- Paso 2: solo quien eligió "Comer en Cosecha". Los probadores lo contestan después, con enlace personal (A-07). -->
         <form id="paso2-form" class="paso2" novalidate hidden>
@@ -1037,6 +1040,7 @@
       return null;
     };
     let registroId = null;
+    const WA_COSECHA = '34666925799'; // WhatsApp de Cosecha (+34, puente desde Madrid); cambiar al +52 al abrir en México
 
     cosechaForm.addEventListener('change', e => {
       if(e.target.name === 'ciudad') mostrar($('campo-ciudad-otra'), e.target.value === 'otra');
@@ -1089,6 +1093,9 @@
       registroId = estado === 201 ? id : null;
       mostrar($('msg-probador'), probador);
       mostrar($('msg-restaurante'), !probador);
+      // Mensaje ya escrito con los primeros 8 caracteres del id: así la función encuentra el registro aunque escriba desde otro número.
+      $('btn-wa').textContent = probador ? 'Recibe tu acceso por WhatsApp' : 'Recibe los avisos por WhatsApp';
+      $('btn-wa').href = 'https://wa.me/' + WA_COSECHA + '?text=' + encodeURIComponent('Hola, soy de la lista de Cosecha.' + (registroId ? ' Mi código: ' + registroId.slice(0, 8) : ''));
       // Probadores: sus preguntas llegan después, ya que usaron la app (decisión de Roberto, A-07).
       // Si el correo ya estaba en la lista, no hay registro nuevo al cual ligar el paso 2.
       mostrar($('paso2-form'), registroId !== null && !probador);
