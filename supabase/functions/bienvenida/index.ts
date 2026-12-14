@@ -36,8 +36,7 @@ Deno.serve(async (req) => {
     headers: { Authorization: `Bearer ${llaveResend}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: 'Roberto de Cosecha <hola@cosechamx.com>',
-      to: [reg.correo],
-      reply_to: 'cosecha.puebla@gmail.com',
+      to: [reg.correo], // sin reply_to: las respuestas van a hola@, que ImprovMX reenvía a Gmail (mismo dominio que envía)
       subject: c.asunto,
       html: c.html,
       text: c.text,

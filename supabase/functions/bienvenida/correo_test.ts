@@ -16,3 +16,12 @@ Deno.test('siempre lleva baja y aviso', () => {
     ok(!/gym/i.test(c.text), 'sin gym');
   }
 });
+Deno.test('botón de WhatsApp con el código y todos los enlaces en cosechamx.com', () => {
+  for (const c of [app, comer, dos]) {
+    ok(c.html.includes('https://cosechamx.com/whatsapp.html?c=00000000') && c.text.includes('whatsapp.html?c=00000000'), 'código');
+    const urls = [...c.html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]);
+    ok(urls.length >= 5 && urls.every((u) => u.startsWith('https://cosechamx.com')), 'dominio: ' + urls.join(' '));
+  }
+  ok(app.html.includes('Recibe tu acceso por WhatsApp') && dos.html.includes('Recibe tu acceso por WhatsApp'), 'botón app');
+  ok(comer.html.includes('Recibe los avisos por WhatsApp'), 'botón restaurante');
+});

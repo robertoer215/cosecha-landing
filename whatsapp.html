@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cosecha · WhatsApp</title>
+</head>
+<body style="font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#5F2D0E;background:#FCFAF5;text-align:center;padding:48px 24px">
+<!-- El botón del correo de bienvenida pasa por aquí para que todos sus enlaces sean de cosechamx.com.
+     Mismo mensaje que el botón de la landing: la función "whatsapp" reconoce el código (whatsapp/logica.ts). -->
+<p>Abriendo WhatsApp…</p>
+<p><a id="wa" href="https://wa.me/34666925799" style="color:#AE511C">Toca aquí si no se abre solo</a></p>
+<script>
+  const WA_COSECHA = '34666925799'; // mismo número que WA_COSECHA en index.html; cambiar los dos al pasar al +52
+  const c = new URLSearchParams(location.search).get('c') || '';
+  const texto = 'Hola, soy de la lista de Cosecha.' + (/^[0-9a-f]{8}$/i.test(c) ? ' Mi código: ' + c.toLowerCase() : '');
+  const url = 'https://wa.me/' + WA_COSECHA + '?text=' + encodeURIComponent(texto);
+  document.getElementById('wa').href = url;
+  location.replace(url);
+</script>
+</body>
+</html>
