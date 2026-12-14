@@ -23,13 +23,14 @@ export function armarCorreo(r: Registro) {
     ...(quiereComer ? ['Te avisamos por WhatsApp antes que a nadie cuándo y en qué ciudad abrimos.'] : []),
   ];
   const activar = 'Para que te llegue, toca el botón y manda el mensaje que ya va escrito.';
-  const cierre = 'Cosecha es lo que me hubiera gustado tener cuando empecé a entrenar. Si hay algo que siempre te ha faltado al comer fuera, contéstame este correo; lo leo yo.';
+  const cierre = 'Cosecha es lo que me hubiera gustado tener cuando empecé a entrenar.';
+  const pregunta = 'Si hay algo que siempre te ha faltado al comer fuera, contéstame este correo; lo leo yo.';
   const pd = 'P. D. Seguir tu plan es más fácil cuando no lo haces solo. Si alguien cercano también lo intenta, compártele cosechamx.com.';
 
   const text = [
     '¡Estás dentro!', ...intro,
     `Para que te llegue, abre este enlace y manda el mensaje que ya va escrito: ${whatsapp}`,
-    cierre, 'Roberto Espejel\nFundador de Cosecha', pd,
+    cierre, pregunta, 'Roberto Espejel\nFundador de Cosecha', pd,
     '—\nSal a comer sin salirte de tu plan.\nRecibes este correo porque te uniste a la lista en cosechamx.com.',
     `Si ya no quieres recibir nada, date de baja aquí: ${baja}`,
     `Aviso de privacidad: ${SITIO}/aviso-privacidad.html`,
@@ -51,6 +52,7 @@ ${p(activar)}
 <a href="${whatsapp}" style="display:inline-block;padding:14px 26px;font-family:${LETRA};font-size:16px;font-weight:600;line-height:1.2;color:${CREMA};text-decoration:none;border-radius:999px">${boton}</a>
 </td></tr></table>
 ${p(cierre)}
+${p(`<strong>${pregunta}</strong>`)}
 <p style="margin:24px 0 16px">Roberto Espejel<br><span style="opacity:.75">Fundador de Cosecha</span></p>
 <p style="margin:24px 0 0;padding-top:16px;border-top:1px solid ${LINEA}">${pd.replace('cosechamx.com.', `<a href="${SITIO}" style="color:${BOTON}">cosechamx.com</a>.`)}</p>
 </td></tr>
