@@ -518,6 +518,7 @@
   .compartir{margin-top:28px;padding-top:24px;border-top:1px solid var(--clay)}
   .compartir p{margin-bottom:14px;text-wrap:balance}
   .btn-wa{display:inline-block;margin:6px 0 4px;text-decoration:none}
+  .btn-copiar{display:block;margin:10px auto 0;padding:12px 20px;min-height:44px;background:none;border:0;color:var(--orange-ink);font:inherit;text-decoration:underline;cursor:pointer}
   .btn-compartir{display:inline-block;background:var(--orange-ink);color:var(--parchment);padding:12px 20px;border-radius:999px;text-decoration:none}
   .historia{padding:96px 0;background:var(--stone)}
   .historia-in{max-width:680px}
@@ -877,6 +878,7 @@
         <div class="compartir">
           <p>Seguir tu plan es más fácil cuando no lo haces solo. ¿Alguien cercano también lo intenta?</p>
           <a class="btn btn-compartir" id="btn-compartir" href="https://wa.me/" target="_blank" rel="noopener">Compártelo por WhatsApp</a>
+          <button type="button" class="btn-copiar" id="btn-copiar" aria-live="polite">Copiar enlace</button>
         </div>
       </div>
     </div>
@@ -1137,15 +1139,18 @@
 
     // ---- compartir ----
     const urlPagina = location.origin + location.pathname;
-    const mensaje = 'Mira Cosecha: comida a tus macros y una app gratis para tu diario y tu entrenamiento. Únete a la lista: ' + urlPagina;
+    const mensaje = 'Me apunté a Cosecha, un restaurante para salir a comer sin salirte de tu plan: te sirven las porciones según tus objetivos. Aún no abre, pero ya puedes entrar a la lista: ' + urlPagina;
     const btnCompartir = $('btn-compartir');
     btnCompartir.href = 'https://wa.me/?text=' + encodeURIComponent(mensaje);
-    if(navigator.share){
-      btnCompartir.addEventListener('click', ev=>{
-        ev.preventDefault();
-        navigator.share({ title:'Cosecha', text:mensaje, url:urlPagina }).catch(()=>{});
-      });
-    }
+    // Enlace directo, sin navigator.share: en algunos navegadores fallaba en silencio y el botón no hacía nada.
+    $('btn-copiar').addEventListener('click', async ev=>{
+      const btn = ev.currentTarget;
+      try{
+        await navigator.clipboard.writeText(urlPagina);
+        btn.textContent = '¡Enlace copiado!';
+        setTimeout(()=>{ btn.textContent = 'Copiar enlace'; }, 2500);
+      }catch(_){ window.prompt('Copia este enlace:', urlPagina); }
+    });
   }
 
   // botón fijo en celular: solo entre la portada y el formulario; ya registrado, no vuelve a salir.
